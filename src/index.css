@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aviva Viva Design System - Cyber Security Excellence */
+
+@layer base {
+  :root {
+    /* Light Mode - Sky Blue Theme (Rajesh Trivedi inspired) */
+    --background: 210 100% 97%;
+    --foreground: 210 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 15%;
+
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 60% 90%;
+    --secondary-foreground: 210 20% 15%;
+
+    --muted: 210 40% 93%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 200 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 40% 85%;
+    --input: 210 40% 85%;
+    --ring: 210 100% 45%;
+
+    --radius: 1rem;
+
+    /* Custom Aviva Colors - Light Mode */
+    --hero-gradient-start: 210 100% 45%;
+    --hero-gradient-end: 200 100% 70%;
+    --tech-accent: 195 100% 50%;
+    --cyber-glow: 200 100% 60%;
+    --neural-network: 210 80% 60%;
+    
+    /* Light mode sky background */
+    --sky-gradient-start: 210 100% 85%;
+    --sky-gradient-mid: 200 100% 75%;
+    --sky-gradient-end: 195 100% 95%;
+  }
+
+  .dark {
+    /* Dark Mode - Lakera AI inspired cyber theme */
+    --background: 220 25% 6%;
+    --foreground: 210 40% 95%;
+
+    --card: 220 25% 8%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 220 25% 8%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 200 100% 60%;
+    --primary-foreground: 220 25% 6%;
+
+    --secondary: 220 20% 12%;
+    --secondary-foreground: 210 40% 95%;
+
+    --muted: 220 20% 10%;
+    --muted-foreground: 210 20% 60%;
+
+    --accent: 195 100% 55%;
+    --accent-foreground: 220 25% 6%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 95%;
+
+    --border: 220 20% 15%;
+    --input: 220 20% 12%;
+    --ring: 200 100% 60%;
+
+    /* Custom Aviva Colors - Dark Mode */
+    --hero-gradient-start: 220 30% 8%;
+    --hero-gradient-end: 210 40% 15%;
+    --tech-accent: 200 100% 60%;
+    --cyber-glow: 195 100% 55%;
+    --neural-network: 200 80% 65%;
+    
+    /* Dark mode cyber background */
+    --cyber-gradient-start: 220 25% 6%;
+    --cyber-gradient-mid: 210 30% 10%;
+    --cyber-gradient-end: 200 20% 8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero gradients */
+  .hero-gradient-light {
+    background: linear-gradient(135deg, 
+      hsl(var(--sky-gradient-start)) 0%, 
+      hsl(var(--sky-gradient-mid)) 50%, 
+      hsl(var(--sky-gradient-end)) 100%);
+  }
+
+  .hero-gradient-dark {
+    background: linear-gradient(135deg, 
+      hsl(var(--cyber-gradient-start)) 0%, 
+      hsl(var(--cyber-gradient-mid)) 50%, 
+      hsl(var(--cyber-gradient-end)) 100%);
+  }
+
+  /* Cyber glow effects */
+  .cyber-glow {
+    box-shadow: 0 0 20px hsl(var(--cyber-glow) / 0.3),
+                0 0 40px hsl(var(--cyber-glow) / 0.2),
+                0 0 60px hsl(var(--cyber-glow) / 0.1);
+  }
+
+  .cyber-text-glow {
+    text-shadow: 0 0 10px hsl(var(--cyber-glow) / 0.5);
+  }
+
+  /* Neural network animation */
+  .neural-pulse {
+    animation: neural-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes neural-pulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  /* Tech grid pattern */
+  .tech-grid {
+    background-image: 
+      linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, 
+      hsl(var(--tech-accent)), 
+      hsl(var(--cyber-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
