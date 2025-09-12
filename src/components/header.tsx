@@ -1,5 +1,6 @@
 "use client"
 
+import { Link } from "react-router-dom"
 import { Logo } from "@/components/logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
@@ -27,6 +28,11 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <ThemeToggle />
+          <Link to="/dashboard">
+            <Button variant="outline" className="hidden sm:inline-flex">
+              Dashboard
+            </Button>
+          </Link>
           <Button variant="outline" className="hidden sm:inline-flex">
             Request Demo
           </Button>

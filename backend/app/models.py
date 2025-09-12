@@ -5,6 +5,12 @@ import enum
 
 from .db import Base
 
+# Import knowledge graph models
+from .models.kg import (
+    Vuln, TTP, Mitigation, TestTemplate, FeedSource, 
+    AttackPath, MitigationChange, AuditEvent
+)
+
 
 class AssetType(str, enum.Enum):
     web = "web"

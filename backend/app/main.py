@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import assets, consents, simulations
+from .routers import assets, consents, simulations, feeds, mitigations, attack_paths
 from .startup import init_db
 
 app = FastAPI(title="Aviva Viva API", version="0.1.0")
@@ -17,6 +17,9 @@ app.add_middleware(
 app.include_router(assets.router)
 app.include_router(consents.router)
 app.include_router(simulations.router)
+app.include_router(feeds.router)
+app.include_router(mitigations.router)
+app.include_router(attack_paths.router)
 
 
 @app.get("/api/health")
